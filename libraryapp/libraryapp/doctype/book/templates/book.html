@@ -1,0 +1,43 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<div class="container py-5">
+    <div class="row">
+
+        <!-- Book Image -->
+        <div class="col-md-4">
+            {% if image %}
+                <img src="{{ image }}" class="img-fluid rounded shadow">
+            {% else %}
+                <div class="border p-5 text-center text-muted">
+                    No Cover Image
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Book Details -->
+        <div class="col-md-8">
+            <h1>{{ title }}</h1>
+            <p class="lead">By {{ author }}</p>
+
+            <div class="mb-3">
+                {% if status == "Available" %}
+                    <span class="badge badge-success">Available</span>
+                {% elif status == "Issued" %}
+                    <span class="badge badge-primary">Issued</span>
+                {% endif %}
+            </div>
+
+            <div class="mb-3">
+                <div>Publisher: <strong>{{ publisher }}</strong></div>
+                <div>ISBN: <strong>{{ isbn }}</strong></div>
+            </div>
+
+            <p>{{ description }}</p>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
